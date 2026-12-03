@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="theme-color" content="#fff2ec"/><meta name="color-scheme" content="light"/>
+<title>Kalkulator Harga HuniHub — Simulasi Biaya</title><meta name="description" content="Hitung estimasi biaya HuniHub per penghuni. Kalkulator praktis dalam satu halaman."/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:light;--text:#13263d;--secondary:#5c7081;--subtle:#91a0ad;--border:#dce8f0;--accent:#176eaa;--accent-dark:#0b4d85;--ambient:#e9f5ff;--surface:#fff;--gold:#fbb94f;--cta-shadow:rgba(17,90,150,.16)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#f4f9fd;color:var(--text);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.site{height:100vh;height:100dvh;min-height:0;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(circle at 3% 88%,rgba(224,239,253,.94),transparent 38%),linear-gradient(115deg,#f9fcff 4%,#eef7fd 62%,#f7fbff 100%);padding:0 clamp(20px,4vw,72px)}
+.site:before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;right:-230px;top:-355px;background:linear-gradient(145deg,rgba(34,139,215,.12),rgba(34,139,215,.018));z-index:-1}
+.site:after{content:'';position:absolute;width:480px;height:480px;border:1px solid rgba(18,114,180,.1);border-radius:50%;left:-330px;bottom:-280px;z-index:-1}
+.header{height:78px;max-width:1260px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.brand{display:inline-flex;align-items:center;gap:9px;font:800 24px/1 'Manrope',sans-serif;letter-spacing:-1.2px;white-space:nowrap}
+.brand-mark{height:35px;width:35px;display:inline-grid;place-items:center;border-radius:12px;background:var(--accent);color:#fff;font:800 23px 'Manrope',sans-serif;box-shadow:0 7px 14px var(--cta-shadow)}
+.brand-mark svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.external{color:#466176;background:rgba(255,255,255,.85);border:1px solid rgba(29,107,162,.12);border-radius:99px;font-size:12px;font-weight:700;padding:10px 16px;transition:background .2s}
+.external:hover{background:#fff}
+.external span{padding-left:5px}
+.main{max-width:1260px;margin:auto;height:calc(100% - 78px);display:grid;grid-template-columns:minmax(0,1fr) minmax(392px,510px);gap:clamp(22px,6vw,110px);align-items:center;padding:0 0 25px}
+.copy{padding-bottom:18px;min-width:0}
+.overline{display:inline-flex;align-items:center;gap:9px;color:var(--accent);font-weight:800;letter-spacing:2.2px;font-size:11px;margin:0 0 25px}
+.overline:before{content:'';width:22px;height:2px;background:var(--accent);border-radius:2px}
+h1{font:800 clamp(37px,4.4vw,66px)/1.145 'Manrope',sans-serif;letter-spacing:-2.8px;max-width:660px;margin:0 0 22px}
+h1 em{font-style:normal;color:var(--accent)}
+.intro{font-size:clamp(14px,1.23vw,17px);line-height:1.8;color:var(--secondary);max-width:545px;margin:0 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:33px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;background:#ffffffbd;border:1px solid var(--border);border-radius:12px;font-size:12px;font-weight:700;color:#425c72;white-space:nowrap}
+.chip svg{height:15px;width:15px;color:var(--accent)}
+.side-note{display:flex;align-items:center;gap:10px;font-size:12px;color:#7c8d99}
+.side-note .spark{display:grid;place-items:center;background:#fff;width:36px;height:36px;border:1px solid var(--border);border-radius:12px;color:var(--accent);font-size:18px;font-weight:700}
+.calculator{padding:28px 30px 24px;background:#fff;border:1px solid rgba(23,87,142,.1);border-radius:26px;box-shadow:0 24px 75px rgba(27,73,110,.115),0 4px 16px rgba(27,73,110,.035);width:100%;min-width:0}
+.calc-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:24px}
+.calc-heading h2{font:800 20px/1.2 'Manrope',sans-serif;letter-spacing:-.8px;margin:0 0 7px}
+.calc-heading p{font-size:12px;color:var(--secondary);margin:0;line-height:1.4}
+.tag{background:#fff4dd;color:#996b1d;border-radius:8px;padding:7px 10px;font-size:10px;font-weight:800;letter-spacing:.4px;white-space:nowrap}
+.field{margin-bottom:17px}
+.field label{display:block;margin-bottom:8px;font-size:12px;font-weight:800;color:#30495e}
+.select-wrap{position:relative}
+.select-wrap:after{content:'⌄';position:absolute;right:15px;top:9px;color:var(--accent);font-size:23px;pointer-events:none;font-weight:700}
+select{appearance:none;-webkit-appearance:none;width:100%;height:44px;border:1px solid #d8e4ed;border-radius:12px;background:#fff;color:#243b4d;padding:0 43px 0 14px;font-size:13px;font-weight:700;outline:none;min-width:0}
+.quantity-label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rate-label{font-size:11px!important;font-weight:600!important;color:#8797a5!important;white-space:nowrap}
+.quantity{height:47px;display:grid;grid-template-columns:46px minmax(0,1fr) 46px;border:1px solid #d8e4ed;border-radius:12px;overflow:hidden;background:#fff;color:#183047}
+.quantity button{border:0;background:#f4f8fc;color:#416075;font-size:24px;line-height:1;font-weight:500}
+.quantity button:hover{background:var(--ambient);color:var(--accent)}
+/* Explicit light form input colors to correct dark/black number-field bug across browsers. */
+.quantity input,.quantity input[type=number]{display:block;width:100%;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background-color:#ffffff!important;color:#152a40!important;-webkit-text-fill-color:#152a40!important;caret-color:#152a40!important;opacity:1!important;text-align:center;font:800 19px/1 'Manrope',sans-serif!important;color-scheme:light!important;padding:0 7px!important}
+.quantity input::selection{background:#bbdcf7;color:#102c43}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.range{width:100%;height:7px;margin:15px 0 4px;cursor:pointer;accent-color:var(--accent);display:block}
+.range-hints{display:flex;justify-content:space-between;font-size:10px;color:#94a3b0}
+.period{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f3f7fa;border-radius:12px;padding:4px}
+.period button{background:transparent;color:#718394;border:0;padding:10px 8px;font-size:12px;font-weight:800;border-radius:9px;transition:background .15s}
+.period button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 2px 7px rgba(21,68,101,.11)}
+.total{margin-top:19px;background:linear-gradient(126deg,var(--accent) 0%,var(--accent-dark) 100%);color:#fff;border-radius:17px;padding:22px 21px 18px;position:relative;overflow:hidden}
+.total:after{content:'';position:absolute;border:22px solid rgba(255,255,255,.09);border-radius:50%;height:155px;width:155px;right:-65px;top:-78px;pointer-events:none}
+.total small{display:block;color:#e9f6ffdc;font-size:10px;letter-spacing:1.15px;font-weight:800;margin-bottom:7px;position:relative;z-index:1}
+.result-main{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.result-main strong{font:800 clamp(25px,2.7vw,33px)/1.12 'Manrope',sans-serif;letter-spacing:-1.2px;white-space:nowrap}
+.result-main span{font-size:12px;color:#ffffffd6}
+.total-bottom{position:relative;z-index:1;margin-top:14px;padding-top:11px;border-top:1px solid #ffffff4b;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#ffffffdb;font-size:11px}
+.total-bottom b{color:#fff}
+.actions{display:flex;gap:10px;margin-top:14px}
+.cta{height:46px;min-width:0;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:0 14px;font-size:13px;font-weight:800;box-shadow:0 8px 20px var(--cta-shadow)}
+.cta:hover{background:var(--accent-dark)}
+.cta svg{width:15px;height:15px}
+.copy-btn{height:46px;min-width:46px;display:grid;place-items:center;background:#f1f7fb;color:var(--accent);border:1px solid var(--border);border-radius:12px;padding:0 13px;font-size:12px;font-weight:800;white-space:nowrap}
+.copy-btn:hover{background:var(--ambient)}
+.disclaimer{font-size:10px;line-height:1.45;color:#91a0ad;margin:11px 0 0}
+.toast{position:fixed;left:50%;bottom:15px;transform:translate(-50%,25px);opacity:0;pointer-events:none;background:#203549;color:#fff;border-radius:10px;padding:10px 16px;font-size:12px;font-weight:700;transition:opacity .18s,transform .18s;z-index:5;white-space:nowrap;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hunihub{--text:#332c2a;--secondary:#796963;--subtle:#9a8c86;--border:#f0e0d9;--accent:#d85e38;--accent-dark:#b94728;--ambient:#ffece4;--surface:#fff;--gold:#ffc67c;--cta-shadow:rgba(178,73,35,.2);background:radial-gradient(circle at 6% 84%,#ffeae1,transparent 40%),linear-gradient(120deg,#fffaf7 10%,#fff2ec 64%,#fff9f6 100%)}
+.hunihub:before{background:linear-gradient(140deg,rgba(232,113,72,.17),rgba(236,107,61,.02))}
+.hunihub:after{border-color:rgba(217,94,56,.13)}
+.hunihub .chip{color:#796053}
+.hunihub .external{color:#805b4e;border-color:#f4d9cc}
+.hunihub .tag{background:#fff1e9;color:#b15f3c}
+.hunihub .quantity button{background:#fff7f3;color:#865e52}
+.hunihub .period{background:#fbf4f1}
+.hunihub .calculator{border-color:#f2ddd3;box-shadow:0 24px 75px rgba(110,60,42,.11),0 4px 16px rgba(110,60,42,.035)}
+.hunihub .copy-btn{background:#fff8f5}
+@media(max-width:1050px){
+ .main{grid-template-columns:minmax(0,1fr) minmax(355px,46%);gap:30px}
+ h1{font-size:clamp(34px,4.4vw,51px);letter-spacing:-1.7px}
+ .intro{font-size:14px}
+ .chip{font-size:11px;padding:9px 11px}
+ .calculator{padding:22px}
+}
+@media(max-height:800px) and (min-width:701px){
+ .header{height:63px}
+ .main{height:calc(100% - 63px);padding-bottom:8px}
+ .overline{margin-bottom:17px}
+ h1{font-size:clamp(33px,4vw,55px);margin-bottom:15px}
+ .intro{margin-bottom:20px;line-height:1.6}
+ .chips{margin-bottom:22px}
+ .calc-heading{margin-bottom:15px}
+ .field{margin-bottom:12px}
+ .total{margin-top:13px;padding:16px 20px 13px}
+ .actions{margin-top:11px}
+ .disclaimer{margin-top:8px}
+}
+@media(max-width:700px){
+ .site{padding:0 14px}
+ .header{height:56px}
+ .brand{font-size:20px}
+ .brand-mark{width:30px;height:30px;border-radius:10px;font-size:20px}
+ .brand-mark svg{width:21px;height:21px}
+ .external{padding:8px 11px;font-size:11px}
+ .main{height:calc(100% - 56px);display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:13px;padding:0 0 10px;min-height:0}
+ .copy{padding:0 3px}
+ .overline{margin:0 0 8px;font-size:9px;letter-spacing:1.4px}
+ .overline:before{width:13px}
+ h1{font-size:clamp(25px,6.5vw,35px);line-height:1.15;letter-spacing:-.95px;margin-bottom:8px;max-width:none}
+ .intro{font-size:12px;line-height:1.55;margin:0;max-width:500px}
+ .chips,.side-note{display:none}
+ .calculator{border-radius:18px;padding:17px 17px 14px;box-shadow:0 11px 40px rgba(30,79,118,.09);max-width:none}
+ .calc-heading{margin-bottom:12px}
+ .calc-heading h2{font-size:17px;margin-bottom:3px}
+ .calc-heading p{font-size:10px}
+ .tag{font-size:9px;padding:6px 8px}
+ .field{margin-bottom:12px}
+ .field label{margin-bottom:6px;font-size:11px}
+ select{height:39px;font-size:12px;border-radius:10px}
+ .quantity{height:42px;grid-template-columns:43px minmax(0,1fr) 43px;border-radius:10px}
+ .quantity input,.quantity input[type=number]{font-size:18px!important}
+ .range{margin-top:9px;margin-bottom:2px}
+ .range-hints{font-size:9px}
+ .period button{padding:8px;font-size:11px}
+ .total{margin-top:12px;padding:15px 17px 12px;border-radius:13px}
+ .total small{font-size:9px;margin-bottom:4px}
+ .result-main strong{font-size:26px}
+ .result-main span{font-size:11px}
+ .total-bottom{margin-top:10px;padding-top:9px;font-size:10px}
+ .actions{margin-top:11px;gap:8px}
+ .cta,.copy-btn{height:42px;font-size:11px;border-radius:10px}
+ .disclaimer{font-size:9px;margin-top:8px;line-height:1.4}
+}
+@media(max-width:700px) and (max-height:760px){
+ .header{height:45px}.main{height:calc(100% - 45px);gap:8px;padding-bottom:6px}
+ .overline{margin-bottom:5px}.copy h1{font-size:24px;margin-bottom:5px}.intro{font-size:11px;line-height:1.4}
+ .calculator{padding:13px 14px 11px}.calc-heading{margin-bottom:9px}.calc-heading p{display:none}
+ .field{margin-bottom:9px}.field label{margin-bottom:4px}.rate-label{font-size:10px!important}
+ select{height:35px}.quantity{height:38px}.range{margin-top:7px}
+ .period button{padding:7px}.total{margin-top:9px;padding:11px 14px 9px}.total-bottom{margin-top:7px;padding-top:7px}
+ .result-main strong{font-size:24px}.actions{margin-top:9px}.cta,.copy-btn{height:38px}.disclaimer{font-size:8.5px;margin-top:6px}
+}
+@media(max-width:700px) and (max-height:630px){
+ .intro{display:none}.copy h1{font-size:23px}.overline{margin-bottom:4px}
+ .calc-heading{margin-bottom:7px}.field{margin-bottom:8px}.range-hints{display:none}.range{margin-top:5px}.total{margin-top:8px}.disclaimer{display:none}
+}
+@media(max-width:360px) and (max-height:610px){
+ .main{gap:5px}.copy h1{font-size:21px}.overline{font-size:8px}
+ .calculator{padding:11px}.calc-heading h2{font-size:15px}
+ .field{margin-bottom:7px}.total{padding:9px 13px 8px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body>
+<div class="site hunihub"><header class="header"><a class="brand" href="https://hunihub.id/" target="_blank" rel="noopener noreferrer" aria-label="Website resmi HuniHub"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></span><span>hunihub</span></a><a class="external" href="https://hunihub.id/" target="_blank" rel="noopener noreferrer">Website resmi <span aria-hidden="true">↗</span></a></header>
+<main class="main"><section class="copy" aria-label="Tentang kalkulator"><p class="overline">KALKULATOR BIAYA HUNIHUB</p><h1>Kelola properti, <em>biaya lebih terukur.</em></h1><p class="intro">Hitung estimasi biaya pengelolaan tagihan, penghuni, pengaduan, hingga keamanan properti dalam satu sistem.</p><div class="chips"><div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tagihan &amp; pengaduan</div><div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Smart Gate &amp; CCTV</div></div><div class="side-note"><span class="spark">✦</span><span>Tanpa registrasi. Lihat estimasi sebelum konsultasi.</span></div></section>
+<section class="calculator" aria-label="Kalkulator harga HuniHub"><div class="calc-heading"><div><h2>Kalkulator estimasi harga</h2><p>Sesuaikan jumlah penghuni untuk melihat biaya.</p></div><span class="tag">SIMULASI</span></div>
+<div class="field"><label for="category">Jenis properti</label><div class="select-wrap"><select id="category"><option>Apartemen</option><option>Kos</option><option>Gedung / Mixed-use</option><option>Perumahan / Kawasan</option><option>Lainnya</option></select></div></div>
+<div class="field"><div class="quantity-label"><label for="quantity">Jumlah penghuni</label><label class="rate-label" for="quantity" id="rate-tag">—</label></div><div class="quantity"><button id="minus" type="button" aria-label="Kurangi jumlah penghuni">−</button><input id="quantity" data-qa="quantity" type="number" inputmode="numeric" min="1" max="20000" value="120" aria-label="Jumlah penghuni" autocomplete="off"/><button id="plus" type="button" aria-label="Tambah jumlah penghuni">+</button></div>
+<input type="range" class="range" id="range" min="1" max="2000" step="1" value="120" aria-label="Geser jumlah penghuni"/><div class="range-hints"><span>1 penghuni</span><span>2,000+ penghuni</span></div></div>
+<div class="field"><label>Periode berlangganan</label><div class="period" role="group" aria-label="Periode perhitungan"><button type="button" data-period="monthly" aria-pressed="true">Bulanan</button><button type="button" data-period="yearly" aria-pressed="false">Tahunan</button></div></div>
+<div class="total" aria-live="polite" aria-atomic="true"><small>ESTIMASI BIAYA BERLANGGANAN</small><div class="result-main"><strong id="amount">—</strong><span id="period-label">/ bulan</span></div><div class="total-bottom"><span id="formulation">—</span><b id="secondary">—</b></div></div>
+<div class="actions"><a id="contact" class="cta" href="https://hunihub.id/" target="_blank" rel="noopener noreferrer">Konsultasi via WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="copy-btn" id="copy" type="button" title="Salin ringkasan kalkulasi" aria-label="Salin ringkasan kalkulasi"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div>
+<p class="disclaimer">* Harga hanya ilustrasi, bukan penawaran resmi. Belum termasuk biaya implementasi, perangkat, dan pajak bila berlaku.</p>
+</section></main><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<script>window.calculatorConfig={"name": "HuniHub", "unit": "penghuni", "kind": "properti", "rate": 10000, "initial": 120, "contact": "https://hunihub.id/", "wa": "6285177887798"};</script>
+<script>
+(() => {
+  'use strict';
+  const cfg=window.calculatorConfig;
+  const $ = id=>document.getElementById(id);
+  const format=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+  const fmtQty=n=>Math.round(n).toLocaleString('id-ID');
+  const count=$('quantity'),slider=$('range'),amount=$('amount'),periodLabel=$('period-label'),formulation=$('formulation'),secondary=$('secondary'),rateTag=$('rate-tag');
+  const minus=$('minus'), plus=$('plus');
+  const max=20000, step=10;
+  let quantity=cfg.initial,period='monthly';
+  const maybeTarif=new URLSearchParams(location.search).get('tarif');
+  if(maybeTarif && /^\d+$/.test(maybeTarif)) cfg.rate=Math.min(Number(maybeTarif),100000000);
+  const clamp=n=>Math.max(1,Math.min(max,Math.round(n)));
+  function update(){
+    const monthly=quantity*cfg.rate;
+    count.value=quantity;
+    slider.value=Math.min(quantity,Number(slider.max));
+    amount.textContent=format(period==='monthly'?monthly:monthly*12);
+    amount.style.fontSize=amount.textContent.length>15?'20px':amount.textContent.length>13?'23px':'';
+    periodLabel.textContent=period==='monthly'?'/ bulan':'/ tahun';
+    formulation.textContent=fmtQty(quantity)+' '+cfg.unit+' × '+format(cfg.rate);
+    secondary.textContent=period==='monthly'?'Tahunan: '+format(monthly*12):'Bulanan: '+format(monthly);
+    rateTag.textContent=format(cfg.rate)+'/'+cfg.unit+'/bulan';
+    minus.disabled=quantity<=1;
+    plus.disabled=quantity>=max;
+  }
+  function setQuantity(n){quantity=clamp(Number.isFinite(n)?n:cfg.initial);update()}
+  minus.addEventListener('click',()=>setQuantity(quantity-step));
+  plus.addEventListener('click',()=>setQuantity(quantity+step));
+  count.addEventListener('input',()=>{if(count.value!==''){const n=Number(count.value);if(Number.isFinite(n)){quantity=clamp(n);update()}}});
+  count.addEventListener('change',()=>setQuantity(Number(count.value)||cfg.initial));
+  count.addEventListener('blur',()=>setQuantity(Number(count.value)||cfg.initial));
+  slider.addEventListener('input',()=>setQuantity(Number(slider.value)));
+  document.querySelectorAll('[data-period]').forEach(btn=>btn.addEventListener('click',()=>{
+    period=btn.dataset.period;
+    document.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period===period)));
+    update();
+  }));
+  let toastTimer;
+  function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2900)}
+  function summary(){
+    const category=$('category').value;
+    return `Halo, saya ingin mendapatkan penawaran resmi ${cfg.name}.\nJenis ${cfg.kind}: ${category}\nJumlah ${cfg.unit}: ${fmtQty(quantity)}\nPeriode: ${period==='monthly'?'Bulanan':'Tahunan'}\nEstimasi bulanan (ilustrasi): ${format(quantity*cfg.rate)}\nEstimasi tahunan (ilustrasi): ${format(quantity*cfg.rate*12)}\nMohon informasi paket dan harga resminya.`;
+  }
+  async function copyText(text){
+    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true;}}catch(e){}
+    try{const tmp=document.createElement('textarea');tmp.value=text;tmp.style.position='fixed';tmp.style.opacity='0';document.body.appendChild(tmp);tmp.select();const ok=document.execCommand('copy');tmp.remove();return ok;}catch(e){return false;}
+  }
+  $('copy').addEventListener('click',async()=>{const ok=await copyText(summary());toast(ok?'Ringkasan estimasi tersalin':'Silakan salin hasil simulasi secara manual');});
+  $('contact').addEventListener('click', async(e)=>{
+    e.preventDefault();
+    const message=summary();
+    if(cfg.wa){
+      window.open('https://wa.me/'+cfg.wa+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+      toast('WhatsApp dibuka untuk konsultasi');
+    } else {
+      const copied=await copyText(message);
+      window.open(cfg.contact,'_blank','noopener,noreferrer');
+      toast(copied?'Ringkasan tersalin. Halaman kontak dibuka.':'Halaman kontak Eduloka dibuka.');
+    }
+  });
+  update();
+})();
+</script>
+</body></html>
